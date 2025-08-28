@@ -29,6 +29,10 @@ app.UseHttpsRedirection();
 
 app.UseAuthorization();
 
+// Redirect the root URL to Swagger so the API documentation
+// is visible when the application is opened in a browser.
+app.MapGet("/", () => Results.Redirect("/swagger"));
+
 app.MapControllers();
 
 app.Run();
